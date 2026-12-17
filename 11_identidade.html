@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coisas legais sobre mim</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg1:#fff7ef;
+  --bg2:#f8ead8;
+  --ink:#5a3d2c;
+  --ink2:#7a5844;
+  --card:#fffdf9;
+  --line:#e8d4bf;
+  --accent:#d6975b;
+  --accent2:#8c5d3d;
+  --soft:#f3e4d1;
+  --mint:#dcefdc;
+  --sky:#dfeaf7;
+  --rose:#f7e2df;
+  --lemon:#fff1bf;
+}
+body{
+  margin:0;
+  font:16px/1.5 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #fff3d7 0 60px, transparent 61px),
+    radial-gradient(circle at 90% 15%, #f9e1d9 0 58px, transparent 59px),
+    radial-gradient(circle at 15% 80%, #e6f4e6 0 55px, transparent 56px),
+    linear-gradient(180deg,var(--bg1),var(--bg2));
+}
+main{max-width:900px;margin:auto;padding:18px}
+header,section,nav,.toolbox{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:28px;
+  padding:18px;
+  margin:14px 0;
+  box-shadow:0 8px 0 rgba(140,93,61,.08);
+}
+.hero{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:16px;
+  align-items:center;
+}
+.hero-badge{
+  width:110px;height:110px;border-radius:28px;
+  background:linear-gradient(180deg,#ffe9bf,#f7d39f);
+  border:2px solid #efc07b;
+  display:grid;place-items:center;
+  font-size:50px;
+}
+.topline{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent2);font-weight:700}
+h1{font-size:32px;line-height:1.1;margin:6px 0 8px}
+.subtitle{font-size:17px;color:var(--ink2);margin:0}
+.bubbles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bubble{background:var(--soft);border:1px dashed #ddb489;border-radius:999px;padding:8px 12px;font-size:14px}
+label{display:block;margin:10px 0 6px;font-weight:700}
+input,textarea,button{font:inherit}
+input[type=text],input[type=date],textarea{
+  width:100%;padding:12px 14px;border-radius:18px;border:2px solid #d9c0aa;background:white;color:var(--ink)
+}
+textarea{min-height:92px;resize:vertical}
+.helper{
+  background:linear-gradient(180deg,#fff8e9,#fff2ce);
+  border:2px dashed #efcb7b;
+  border-radius:22px;padding:14px;margin-top:12px
+}
+.bar{height:16px;background:#efe1d5;border-radius:999px;overflow:hidden;border:2px solid #e1cdbb}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f0c77a,#d69559);width:0;border-radius:999px}
+.progress-row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.progress-note{font-size:14px;color:var(--ink2)}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+nav button{
+  text-align:left;border:2px solid #e0cdb9;background:#fffaf4;color:var(--ink);
+  border-radius:20px;padding:12px 14px;min-height:74px;cursor:pointer;
+  display:flex;gap:10px;align-items:flex-start
+}
+nav button.active{background:linear-gradient(180deg,#fce8ca,#f5d7af);border-color:#dca266}
+nav .emoji{font-size:24px;line-height:1}
+nav .mini{display:block;font-size:12px;color:var(--ink2);margin-top:3px}
+.card-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.card-top .tag{background:var(--rose);border:1px solid #efbdb3;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.card-top .mission{background:var(--mint);border:1px solid #b8d8b8;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+h2{font-size:27px;margin:10px 0 8px}
+.intro{font-size:17px;color:var(--ink2);margin:0 0 10px}
+.tip{background:var(--sky);border:2px dashed #b8cde7;border-radius:20px;padding:12px 14px;margin-bottom:14px}
+.q{border-top:2px dashed #efdfd0;padding:14px 0}
+.q:first-of-type{border-top:none;padding-top:6px}
+.qtitle{display:flex;gap:10px;align-items:flex-start}
+.qicon{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:0 0 34px}
+.choices,.scale{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.opt{
+  border:2px solid #d8c4af;background:#fff;border-radius:18px;padding:10px 14px;cursor:pointer;min-height:46px;color:var(--ink);
+}
+button.opt.active{background:linear-gradient(180deg,#f7d9ad,#efc589);border-color:#d79a59;color:#4f3527;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.actions button{
+  border:2px solid #cda684;background:#fffdf8;color:var(--ink);border-radius:18px;padding:12px 14px;min-height:46px;cursor:pointer
+}
+.actions .primary{background:linear-gradient(180deg,#d08d57,#a8653e);color:white;border-color:#996243}
+.actions .soft-green{background:#eff8ef;border-color:#bad8ba}
+.actions .soft-blue{background:#eef5fd;border-color:#b9cfe9}
+.actions .soft-rose{background:#fff0ef;border-color:#eac0ba}
+#status{margin:10px 0 0}
+footer{text-align:center;color:var(--ink2);font-size:12px;padding:10px 0 20px}
+#report{display:none}
+.small{font-size:13px;color:var(--ink2)}
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr}
+  .hero-badge{width:92px;height:92px;font-size:42px}
+  h1{font-size:28px}
+}
+@media print{
+  body{background:white}
+  main{max-width:none;padding:0}
+  header,nav,#panel,.actions,.toolbox,footer,#status{display:none!important}
+  #report{display:block!important}
+  #report article{break-inside:avoid;border-bottom:1px solid #ccc;padding:10px 0}
+  #report p{white-space:pre-wrap}
+  @page{margin:12mm}
+}
+
+.qtitle>div:last-child{flex:1;min-width:0}.qtitle textarea{display:block;margin:8px 0}.qtitle textarea+button{font-size:13px;min-height:36px}.actions button:disabled{opacity:.45;cursor:default}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #a97848;outline-offset:2px}.helper{font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="hero">
+      <div class="hero-badge">⭐</div>
+      <div>
+        <div class="topline">Missões de descoberta</div>
+        <h1>Coisas legais sobre mim</h1>
+        <p class="subtitle">Um lugar para pensar, sentir, brincar com ideias e conhecer melhor o que acontece dentro de você.</p>
+        <div class="bubbles">
+          <span class="bubble">🌟 Não existe resposta certa</span>
+          <span class="bubble">🫶 Você pode pular perguntas</span>
+          <span class="bubble">🎮 Faça no seu ritmo</span>
+        </div>
+      </div>
+    </div>
+
+    <label for="name">Meu nome</label>
+    <input id="name" type="text" value="" placeholder="Digite seu nome" autocomplete="off">
+
+    <label for="date">Data</label>
+    <input id="date" type="date">
+
+    <div class="helper">
+      <strong>Recadinho:</strong> Se alguma pergunta parecer difícil, tudo bem. Você pode deixar para depois, conversar com sua psicóloga ou escolher “Prefiro pular”.
+    </div>
+
+    <div class="progress-row">
+      <strong>Minha trilha de descobertas</strong>
+      <span id="count" class="progress-note"></span>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+  </header>
+
+  <nav id="menu" aria-label="Atividades"></nav>
+
+  <section id="panel"></section>
+
+  <div class="toolbox actions">
+    <button id="prev">⬅️ Voltar</button>
+    <button id="next">Seguir ➡️</button>
+    <button id="pdf" class="primary">🖨️ Imprimir / salvar PDF</button>
+    <button id="share" class="soft-green">📤 Compartilhar respostas</button>
+    <button id="copy" class="soft-blue">📋 Copiar respostas</button>
+    <button id="clear" class="soft-rose">🧹 Limpar respostas</button>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="report"></div>
+  <footer>Psicóloga: Vanuza Prudencio | CRP: 06/132.411<br>Material terapêutico não padronizado • Uso acompanhado em contexto clínico • Exporte antes de fechar. Compartilhe apenas com a profissional responsável por canal combinado.</footer>
+</main>
+
+<script>
+const T=(p)=>({p,t:'text'}), C=(p,o)=>({p,t:'choice',o}), S=(p)=>({p,t:'scale'}), M=(p,o)=>({p,t:'multi',o});
+const emotions=['Tranquilo','Feliz','Triste','Preocupado','Irritado','Com medo','Cansado','Confuso','Animado','Não sei'];
+const iconQ=['😊','🛟','💡','🧰','🎒','🏠','🖐️','🚦','💛','🌦️','⭐','🗺️'];
+const cardIcons=['😊','🛡️','🧠','🧰','🎒','🤝','🖐️','🚦','💛','🌈','⭐','🏁'];
+const microTips=[
+ 'Você pode marcar mais de uma emoção.',
+ 'Pense em pessoas e lugares que ajudam você a respirar melhor.',
+ 'Nosso corpo manda pistas importantes.',
+ 'Ferramentas são ideias que podem ajudar em momentos chatos.',
+ 'Algumas coisas pesam; outras deixam a mochila mais leve.',
+ 'Algumas responsabilidades são suas, outras precisam ser divididas ou são dos adultos.',
+ 'Ter espaço também é uma forma de cuidado.',
+ 'Verde = tranquilo • Amarelo = atenção • Vermelho = parar e pedir ajuda.',
+ 'Carinho bom combina com respeito.',
+ 'Duas emoções podem morar juntas no mesmo momento.',
+ 'Você é maior do que qualquer problema.',
+ 'Todo passinho conta.'
+];
+const mods=[
+['Meu termômetro das emoções','Vamos começar olhando como está seu mundo por dentro hoje?',[M('Que emoções aparecem hoje?',emotions),S('Quanto desconforto eu sinto agora? (0 = nada; 10 = muito)'),T('Uma coisa boa da minha semana'),T('Uma coisa difícil da minha semana'),T('Se eu pudesse escolher um assunto para conversar hoje, seria...')]],
+['Meu cantinho seguro','Vamos pensar em lugares e pessoas que ajudam você a se sentir protegido e à vontade.',[T('Um lugar onde me sinto mais tranquilo'),T('Uma pessoa a quem posso pedir ajuda'),T('Como posso chamar essa pessoa quando preciso?'),S('Quanto eu me sinto seguro hoje? (0 = nada; 10 = muito)'),T('Se eu precisar de ajuda, meu primeiro passo pode ser...')]],
+['O corpo dá pistas','Quando sentimos alguma coisa, o corpo costuma dar sinais.',[M('Quais sinais meu corpo mostra às vezes?',['Coração acelerado','Barriga estranha','Músculos tensos','Vontade de chorar','Cansaço','Respiração rápida','Vontade de ficar sozinho por um tempo','Corpo relaxado','Outro']),T('Quando eu costumo perceber esses sinais?'),T('O que ajuda meu corpo a ficar mais confortável?'),T('Qual sinal do meu corpo eu queria entender melhor?')]],
+['Minha caixa de ajuda','Vamos montar uma caixinha com ideias que podem ajudar em momentos difíceis.',[M('Que ideias eu posso experimentar?',['Olhar ao redor e notar cinco coisas','Respirar devagar','Desenhar','Ouvir música','Beber água','Movimentar o corpo','Pedir uma pausa','Conversar com alguém','Brincar um pouco','Outra ideia']),T('Minha ferramenta favorita'),S('Antes de usar uma estratégia, meu desconforto está em... (0 a 10)'),S('Depois de usar, meu desconforto ficou em... (0 a 10)'),T('O que funcionou melhor para mim?')]],
+['Minha mochila invisível','Imagine uma mochila que guarda tarefas, sentimentos, medos e coisas importantes.',[T('O que tem na minha mochila hoje?'),T('O que eu gosto de carregar?'),T('O que está pesado demais?'),T('O que eu posso dividir com alguém?'),T('Do que eu queria ter mais tempo?')]],
+['Cuidar e colaborar','Agora vamos descobrir de quem é cada responsabilidade.',[
+ 'Organizar meus materiais da escola','Ajudar a guardar compras','Resolver as contas da casa','Pedir ajuda quando preciso','Resolver briga entre adultos','Ter tempo para descansar','Garantir a segurança da família','Preparar uma refeição com supervisão adequada','Fazer outra pessoa ficar feliz','Falar do que eu preciso'
+].map(p=>C(p,['Minha','Compartilhada','Dos adultos','Depende','Não sei'])).concat([T('Qual situação foi mais difícil de escolher?')])],
+['Meu espaço é importante','Todo mundo pode ter gostos, limites e jeitos diferentes de se sentir confortável.',[C('Um amigo quer abraço e eu não quero. O que posso fazer?',['Dizer não','Pedir outro cumprimento','Pedir um tempo','Outra opção','Não sei']),C('Alguém pega meu material sem pedir. O que eu posso fazer?',['Pedir que devolva','Conversar','Pedir ajuda','Outra opção','Não sei']),T('Como eu gosto que respeitem meu espaço?'),T('Uma frase que eu posso usar quando preciso de espaço')]],
+['Semáforo dos limites','Vamos usar o semáforo para pensar em situações do dia a dia.',[
+ 'Um colega pede antes de usar meu lápis','Alguém continua uma brincadeira depois que peço para parar','Um amigo aceita quando digo não','Uma pessoa lê minhas mensagens sem pedir','Alguém respeita meu pedido de espaço','Um colega me pressiona a fazer um desafio perigoso'
+].map(p=>C(p,['🟢 Verde','🟡 Amarelo','🔴 Vermelho','Depende','Não sei'])).concat([T('Se algo me incomodar, o que eu posso fazer?')])],
+['Carinho do meu jeito','Existem muitas formas de mostrar carinho e respeito.',[M('Formas de carinho que eu valorizo',['Conversar','Brincar junto','Ser ouvido','Receber ajuda','Abraçar quando eu quero','Ter meu espaço respeitado','Receber incentivo','Passar um tempo junto','Outra']),T('Como percebo que alguém respeita minhas escolhas?'),T('O que eu posso dizer quando não quero algo?'),T('Como posso mostrar carinho do meu jeito?')]],
+['Duas emoções ao mesmo tempo','Às vezes duas emoções aparecem juntas. Isso acontece com muita gente.',[T('Uma situação em que posso sentir coisas diferentes'),M('Primeira emoção',emotions),M('Outra emoção',emotions),T('O que eu preciso quando sinto essas emoções?'),T('Uma frase gentil que eu posso dizer para mim mesmo')]],
+['Coisas legais sobre mim','Você é cheio de partes boas, fortes e interessantes.',[T('Três coisas de que eu gosto'),T('Algo que eu faço bem'),T('Uma qualidade que eu gosto em mim'),T('Algo novo que quero aprender'),T('Um momento em que me senti orgulhoso'),T('Uma coisa divertida que eu quero fazer nesta semana')]],
+['Meu mapa de conquistas','Vamos olhar para os passos que já foram dados e para os próximos.',[T('Algo que aprendi sobre mim'),T('Uma estratégia que quero continuar usando'),T('Algo em que ainda preciso de ajuda'),S('Quanto consigo pedir ajuda quando preciso? (0 a 10)'),T('Meu próximo pequeno passo'),T('Quem pode me ajudar nesse passo?')]]
+];
+
+const original=mods[10];
+const chosen=[original,
+['🔎 Detetive das emoções','Vamos descobrir pistas sobre o que sentimos. Você pode usar exemplos inventados.',[M('Quais emoções você reconhece hoje?',emotions),T("Qual emoção aparece quando faço algo de que gosto?"),T("Como me sinto ao aprender algo novo?"),S('Quanto consigo perceber o que sinto? (0 = ainda difícil; 10 = consigo bem)')]],
+['🎮 Controle das emoções','Não precisamos apagar emoções. Podemos escolher como agir e pedir ajuda.',[T("O que posso dizer a mim mesmo quando erro?"),C('Quando uma emoção fica forte, o que quero experimentar?',['Pedir uma pausa','Conversar com um adulto de confiança','Beber água','Desenhar','Movimentar o corpo com segurança','Outra ideia','Não sei']),S('Intensidade do desconforto antes da estratégia (0 = nenhum; 10 = muito)'),S('Intensidade do desconforto depois da estratégia (0 = nenhum; 10 = muito)'),T('O que funcionou ou o que eu gostaria de mudar?')]],
+['🤝 Missão em equipe','Vamos praticar escolhas, respeito e comunicação. Não é preciso contar situações pessoais.',[T("Como posso reconhecer uma qualidade de outra pessoa?"),C('Um colega está triste e pede espaço. O que posso fazer?',['Respeitar o espaço','Perguntar se precisa de ajuda','Procurar um adulto se houver risco','Outra ideia','Não sei']),T('Uma frase respeitosa que posso usar para pedir ajuda ou expressar minha opinião'),T('O que posso fazer se não conseguir resolver algo sozinho?')]],
+['🌱 Meu plano de bem-estar','Escolha um pequeno passo possível para cuidar de você.',[T("Que habilidade quero desenvolver por diversão?"),T("Qual atividade me faz sentir bem e gostaria de incluir na rotina?"),M('O que quero incluir na minha semana?',['Dormir e descansar','Brincar ou praticar um hobby','Movimentar o corpo','Conviver com pessoas de confiança','Pedir ajuda','Ter tempo livre','Outra ideia']),T('Meu pequeno plano: o que vou tentar, quando e com quem posso contar?'),S('Quanto esse plano parece possível agora? (0 = difícil; 10 = muito possível)')]]];
+mods.splice(0,mods.length,...chosen);
+cardIcons.splice(0,cardIcons.length,"⭐",'🔎','🎮','🤝','🌱');
+iconQ.splice(0,iconQ.length,"⭐",'🔎','🎮','🤝','🌱');
+microTips.splice(0,microTips.length,'Você pode escolher como participar.','Toda emoção pode trazer pistas, sem existir emoção certa ou errada.','Você pode experimentar uma estratégia ou pedir uma pausa.','Respeitar a si e aos outros faz parte da convivência.','Pequenos passos também contam.');
+
+let current=0, answers={};
+const name=document.getElementById('name');
+const date=document.getElementById('date');
+const $=id=>document.getElementById(id);
+const now=new Date();
+date.value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+const el=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+const key=(m,q)=>m+'-'+q;
+const has=v=>Array.isArray(v)?v.length>0:v!==undefined&&v!=='';
+const total=mods.reduce((s,m)=>s+m[2].length,0);
+
+function progress(){
+  let n=Object.values(answers).filter(has).length;
+  $('progress').style.width=(100*n/total)+'%';
+  $('count').textContent=`${n} de ${total} respondidas`;
+  document.querySelectorAll('#menu button').forEach((b,i)=>{
+    let count=mods[i][2].filter((_,j)=>has(answers[key(i,j)])).length;
+    b.classList.toggle('active',i===current);
+    b.querySelector('.mini').textContent = count ? `${count}/${mods[i][2].length} respondidas` : `Toque para abrir`;
+  });
+}
+
+function render(){
+  const p=$('panel');
+  p.innerHTML='';
+  const [title,intro,qs]=mods[current];
+  const top=el('div',undefined,'card-top');
+  top.append(el('span','Atividade '+(current+1)+' de '+mods.length,'tag'),el('span','Missão do dia','mission'));
+  p.append(top,el('h2',title),el('p',intro,'intro'));
+  const tip=el('div',undefined,'tip');
+  tip.innerHTML=`<strong>Dica:</strong> ${microTips[current]}`;
+  p.append(tip);
+  qs.forEach((q,j)=>{
+    const k=key(current,j);
+    const d=el('div',undefined,'q');
+    const qt=el('div',undefined,'qtitle');
+    qt.append(el('div',iconQ[current]||'💬','qicon'));
+    const block=el('div');
+    const l=el('label',q.p);
+    block.append(l);
+    if(q.t==='text'){
+      const a=document.createElement('textarea');
+      a.id='q'+k;
+      l.htmlFor=a.id;
+      a.placeholder='Escreva aqui, se quiser…';
+      a.value=answers[k]||'';
+      a.oninput=()=>{answers[k]=a.value;progress()};
+      block.append(a); const skip=el('button','Prefiro pular','opt');skip.type='button';skip.onclick=()=>{a.value='Prefiro pular';answers[k]=a.value;progress()};block.append(skip);
+    } else {
+      const c=el('div',undefined,q.t==='scale'?'scale':'choices');
+      const opts=q.t==='scale'?Array.from({length:11},(_,i)=>String(i)).concat(['Prefiro pular']):q.o.concat(['Prefiro pular']);
+      opts.forEach(o=>{
+        const b=el('button',o,'opt');
+        const selected=()=>q.t==='multi'?(answers[k]||[]).includes(o):answers[k]===o;
+        b.classList.toggle('active',selected());
+        b.setAttribute('aria-pressed',selected());
+        b.type='button';
+        b.onclick=()=>{
+          if(q.t==='multi'){
+            let a=answers[k]||[];
+            answers[k]=o==='Prefiro pular' ? (a.includes(o)?[]:[o]) : (a.includes(o)?a.filter(x=>x!==o):a.filter(x=>x!=='Prefiro pular').concat(o));
+          } else {
+            answers[k]=answers[k]===o ? '' : o;
+          }
+          Array.from(c.children).forEach(x=>{
+            const on=q.t==='multi'?(answers[k]||[]).includes(x.textContent):answers[k]===x.textContent;
+            x.classList.toggle('active',on);
+            x.setAttribute('aria-pressed',on);
+          });
+          progress();
+        };
+        c.append(b);
+      });
+      block.append(c);
+    }
+    qt.append(block);
+    d.append(qt);
+    p.append(d);
+  });
+  $('prev').disabled=current===0;
+  $('next').disabled=current===mods.length-1;
+  progress();
+}
+
+function go(i){current=i;render();$('panel').scrollIntoView({block:'start',behavior:'smooth'})}
+mods.forEach((m,i)=>{
+  const b=el('button');
+  b.type='button';
+  b.innerHTML=`<span class="emoji">${cardIcons[i]||'📘'}</span><span><strong>${m[0]}</strong><span class="mini">Toque para abrir</span></span>`;
+  b.onclick=()=>go(i);
+  $('menu').append(b);
+});
+$('prev').onclick=()=>go(current-1);
+$('next').onclick=()=>go(current+1);
+
+function val(v){return has(v)?(Array.isArray(v)?v.join(', '):v):'Não respondido'}
+function dt(){return date.value?date.value.split('-').reverse().join('/'):'Não informada'}
+function output(){
+  return [
+    'COISAS LEGAIS SOBRE MIM',
+    'Nome: '+(name.value||'Não informado'),
+    'Data: '+dt(),
+    ...mods.flatMap((m,i)=>['\n'+(i+1)+'. '+m[0],...m[2].map((q,j)=>q.p+'\n'+val(answers[key(i,j)]))]),
+    '\nPsicóloga: Vanuza Prudencio | CRP: 06/132.411'
+  ].join('\n');
+}
+
+function report(){
+  const r=$('report');
+  r.innerHTML='';
+  r.append(el('h1','Coisas legais sobre mim'));
+  r.append(el('p','Nome: '+(name.value||'Não informado')+' | Data: '+dt()));
+  mods.forEach((m,i)=>{
+    const a=el('article');
+    a.append(el('h2',(i+1)+'. '+m[0]));
+    m[2].forEach((q,j)=>{
+      const p=el('p');
+      const s=el('strong',q.p);
+      p.append(s,document.createElement('br'),document.createTextNode(val(answers[key(i,j)])));
+      a.append(p);
+    });
+    r.append(a);
+  });
+  r.append(el('p','Psicóloga: Vanuza Prudencio | CRP: 06/132.411'));
+}
+
+$('pdf').onclick=()=>{report();window.print()};
+window.addEventListener('beforeprint',report);
+
+async function copyAll(){
+  try{
+    await navigator.clipboard.writeText(output());
+    $('status').textContent='As respostas foram copiadas.';
+  }catch(e){
+    const area=document.createElement('textarea');
+    area.value=output();
+    $('status').replaceChildren(el('p','Selecione e copie o texto abaixo:'),area);
+    area.focus();
+    area.select();
+  }
+}
+$('copy').onclick=copyAll;
+$('share').onclick=async()=>{
+  if(navigator.share){
+    try{
+      await navigator.share({title:'Coisas legais sobre mim',text:output()});
+      $('status').textContent='Compartilhamento concluído.';
+    }catch(e){
+      if(e.name!=='AbortError') await copyAll();
+    }
+  }else{
+    await copyAll();
+  }
+};
+$('clear').onclick=()=>{
+  if(confirm('Apagar todas as respostas desta atividade?')){
+    answers={};
+    render();
+    $('status').textContent='Respostas apagadas.';
+  }
+};
+render();
+</script>
+</body>
+</html>

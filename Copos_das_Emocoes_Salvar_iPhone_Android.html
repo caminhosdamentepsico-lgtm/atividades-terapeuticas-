@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="theme-color" content="#654636"><meta name="description" content="Atividade interativa Copos das Emoções para sessões de psicoterapia online. Preencha e compartilhe pelo celular."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copos das Emoções — Atividade Interativa</title>
+<style>
+:root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#332a25;background:#fbf9f7}*{box-sizing:border-box}body{margin:0}main{max-width:780px;margin:auto;padding:22px 15px 45px}header{text-align:center}h1{font-size:clamp(27px,6vw,43px);line-height:1.1;margin:10px 0;color:#5d4034;letter-spacing:-.7px}header p{line-height:1.5;margin:8px auto;max-width:620px}.muted{color:#766962;font-size:14px}.meta{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}.meta label{display:flex;flex:1;min-width:160px;flex-direction:column;font-size:13px;font-weight:700;gap:5px}.meta input{border:1px solid #dbcfc8;border-radius:10px;background:#fff;padding:12px;font-size:16px;min-width:0}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.emotion{--c:#bbb;position:relative;min-width:0;border:1px solid #e8ded8;border-radius:17px;background:white;padding:12px 8px 14px;text-align:center;box-shadow:0 3px 13px #3e24180a}.emotion h2{font-size:clamp(13px,2.8vw,18px);margin:0 0 6px;white-space:nowrap}.face{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:color-mix(in srgb,var(--c) 23%,white);margin:0 auto 4px}.cup-wrap{position:relative;margin:0 auto;width:100%;max-width:130px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}.cup-svg{display:block;width:100%;height:auto;overflow:visible}.level{font-weight:800;font-size:17px;color:#493b34;margin:3px 0}.emotion input[type=range]{width:100%;max-width:160px;accent-color:var(--c);touch-action:auto;cursor:pointer}.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:25px 0 13px}button{cursor:pointer;border-radius:11px;padding:13px 16px;border:0;font-weight:750;font-size:15px}button.primary{background:#654636;color:white}button.secondary{background:#efe6e0;color:#5e4539}.info{background:#fff;border:1px solid #e8ded8;padding:13px 16px;border-radius:12px;color:#60524a;font-size:14px;line-height:1.55}.footer{text-align:center;color:#85756c;font-size:12px;margin-top:19px}@media(max-width:500px){main{padding:14px 9px 30px}.board{gap:7px}.emotion{border-radius:13px;padding:10px 5px 9px}.face{width:34px;height:34px;font-size:21px}.level{font-size:14px}.emotion h2{letter-spacing:-.4px}.emotion input[type=range]{height:25px}}@media(max-width:350px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.emotion h2{font-size:15px}}@media print{.controls,.info,.emotion input[type=range],.footer{display:none!important}.board{gap:5px}.emotion{break-inside:avoid}body{background:white}main{padding:0}}
+
+.result-panel{background:white;border:2px solid #d7c1b2;border-radius:16px;padding:14px;margin:18px 0;text-align:center;scroll-margin-top:14px}
+.result-panel[hidden],.status-message[hidden],.help-panel[hidden]{display:none!important}
+.result-panel h2{font-size:23px;color:#5d4034;margin:2px 0 8px}
+.save-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+.save-actions button{min-height:52px;line-height:1.2}
+.save-actions button:first-child{grid-column:1/-1;font-size:17px}
+.result-image{display:block;width:100%;max-width:560px;height:auto;margin:12px auto;border:1px solid #eee;border-radius:8px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;pointer-events:auto;touch-action:auto}
+.status-message{border:1px solid #c9d7c3;background:#f1f7ee;padding:12px;border-radius:12px;font-size:14px;line-height:1.6;text-align:left;margin:10px 0}
+.help-panel{border:1px solid #dbc8b9;background:#f7f0ea;border-radius:12px;padding:14px;text-align:left;font-size:14px;line-height:1.55;margin:12px 0}
+.help-panel p{margin:8px 0}
+#closeResult{margin-top:10px}
+@media(max-width:500px){.save-actions{grid-template-columns:1fr}.save-actions button:first-child{grid-column:1}}
+</style>
+</head>
+<body><main>
+<header><h1>🥛 Copos das Emoções</h1><p>Como estão suas emoções agora? <strong>Toque dentro dos copos ou mova a barrinha</strong> para mostrar quanto você está sentindo cada emoção.</p><p class="muted">0 = não sinto agora · 10 = sinto muito forte</p></header>
+<div class="meta"><label>Nome (opcional)<input id="patient" placeholder="Seu nome" maxlength="60"></label><label>Data<input id="day" type="date"></label></div>
+<div id="board" class="board"></div>
+<div class="controls"><button class="primary" id="save">📷 Ver resultado e salvar</button><button class="secondary" id="reset">↻ Esvaziar copos</button></div>
+<div id="result" class="result-panel" hidden>
+ <h2>Seu resultado está pronto!</h2>
+ <p class="muted">Escolha como guardar a imagem no seu telefone.</p>
+ <div class="save-actions">
+   <button class="primary" id="downloadResult" type="button">⬇️ Salvar no celular (PNG)</button>
+   <button class="secondary" id="savePhotos" type="button">📱 Salvar nas Fotos (iPhone)</button>
+   <button class="secondary" id="tryShare" type="button">📤 Compartilhar no WhatsApp</button>
+   <button class="secondary" id="openImage" type="button">🖼️ Abrir somente a imagem</button>
+ </div>
+ <div id="saveStatus" role="status" aria-live="polite" class="status-message" hidden></div>
+ <p class="muted">Abaixo está a imagem com os seus copos preenchidos. Você também pode tocar e segurar essa imagem para salvá-la.</p>
+ <img id="resultImage" alt="Resultado dos copos das emoções pronto para guardar ou compartilhar" draggable="false" class="result-image">
+ <div id="shareHelp" class="help-panel" hidden>
+   <strong>Se o botão não salvar automaticamente:</strong>
+   <p><b>iPhone:</b> abra esta página no <b>Safari</b>. Toque em “Salvar no celular” para baixar em <b>Arquivos → Downloads</b>. Para guardar nas <b>Fotos</b>, toque em “Salvar nas Fotos (iPhone)” ou <b>mantenha o dedo sobre a imagem</b> e selecione “Salvar em Fotos” ou “Salvar Imagem”.</p>
+   <p><b>Android:</b> abra no <b>Chrome</b> e toque em “Salvar no celular”. Procure a imagem na pasta <b>Downloads</b> ou no aplicativo de arquivos. Alguns aparelhos também a mostram na Galeria.</p>
+   <p>Se estiver dentro do WhatsApp e não funcionar, escolha <b>Abrir no navegador</b>. Você também pode tirar uma captura de tela da imagem acima.</p>
+ </div>
+ <button class="secondary" type="button" id="closeResult">Voltar à atividade</button>
+</div>
+<div class="info"><strong>Como usar:</strong> arraste o dedo dentro de cada copo para escolher a intensidade de 0 a 10. Toque em “Ver resultado e salvar” e escolha “Salvar no celular (PNG)”. No Android, o arquivo vai normalmente para Downloads; no iPhone, normalmente para Arquivos → Downloads. Para salvar nas Fotos do iPhone, use o botão específico ou mantenha o dedo pressionado na imagem. A atividade funciona sem cadastro, e suas respostas não são enviadas automaticamente a nenhum servidor.</div>
+<div class="footer">Atividade de identificação e expressão emocional · uso terapêutico<br>Se estiver em um aparelho compartilhado, use “Esvaziar copos” ao terminar.</div>
+</main><script>
+const emotions=[['Alegria','#f2bb20','😄'],['Tristeza','#4c90e5','😢'],['Nojo','#76ae49','🤢'],['Inveja','#2ab9af','👀'],['Medo','#ad84dd','😨'],['Raiva','#e45c52','😠'],['Ansiedade','#ef9e4f','😰'],['Vergonha','#eb90b8','😳'],['Tédio','#8b82c7','😑']];
+const storageKey='copos-emocoes-v2';let levels=Array(9).fill(0);try{let saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(Array.isArray(saved)&&saved.length===9)levels=saved.map(x=>Math.min(10,Math.max(0,Number(x)||0)))}catch{}
+const board=document.getElementById('board');let active=-1;
+function safeSvg(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+emotions.forEach(([name,color,emoji],i)=>{
+let card=document.createElement('section');card.className='emotion';card.style.setProperty('--c',color);
+card.innerHTML=`<h2>${name}</h2><div class="face" aria-hidden="true">${emoji}</div><div class="cup-wrap" role="slider" tabindex="0" aria-label="Intensidade de ${name}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><svg class="cup-svg" viewBox="0 0 120 145" aria-hidden="true"><defs><clipPath id="clip${i}"><path d="M 15 18 L 105 18 L 96 127 Q 95 135 86 135 L 34 135 Q 25 135 24 127 Z"/></clipPath></defs><rect class="fill" x="12" y="135" width="96" height="0" fill="${color}" opacity=".77" clip-path="url(#clip${i})"/><path d="M15 18 L24 127 Q25 135 34 135 L86 135 Q95 135 96 127 L105 18" fill="none" stroke="#493d36" stroke-width="4" stroke-linejoin="round"/><ellipse cx="60" cy="18" rx="45" ry="10" fill="none" stroke="#493d36" stroke-width="4"/></svg></div><div class="level"><span>0</span>/10</div><input aria-label="${name}" type="range" min="0" max="10" step="1" value="0">`;
+board.appendChild(card);let cup=card.querySelector('.cup-wrap'),slider=card.querySelector('input'),number=card.querySelector('.level span'),fill=card.querySelector('.fill');
+function update(n){n=Math.max(0,Math.min(10,Math.round(n)));levels[i]=n;slider.value=n;number.textContent=n;cup.setAttribute('aria-valuenow',n);let h=117*n/10;fill.setAttribute('y',135-h);fill.setAttribute('height',h);try{localStorage.setItem(storageKey,JSON.stringify(levels))}catch{}}
+function move(ev){let r=cup.getBoundingClientRect(),y=(ev.clientY-r.top)/r.height;update((135-145*y)/117*10)}
+cup.addEventListener('pointerdown',ev=>{active=i;cup.setPointerCapture(ev.pointerId);move(ev)});cup.addEventListener('pointermove',ev=>{if(active===i)move(ev)});cup.addEventListener('pointerup',()=>{active=-1});cup.addEventListener('pointercancel',()=>{active=-1});cup.addEventListener('keydown',ev=>{if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft','Home','End'].includes(ev.key)){ev.preventDefault();update(ev.key==='Home'?0:ev.key==='End'?10:levels[i]+(['ArrowUp','ArrowRight'].includes(ev.key)?1:-1))}});slider.addEventListener('input',e=>update(Number(e.target.value)));card.updateLevel=update;update(levels[i]);
+});
+const date=document.getElementById('day');date.value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Deseja esvaziar todos os copos?')){[...board.children].forEach(c=>c.updateLevel(0))}});
+function roundedRect(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
+document.getElementById('save').addEventListener('click',()=>{
+let W=1200,H=1690;let canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;let c=canvas.getContext('2d');c.fillStyle='#fffaf6';c.fillRect(0,0,W,H);c.fillStyle='#5d4034';c.textAlign='center';c.font='bold 66px system-ui';c.fillText('Copos das Emoções',W/2,104);c.fillStyle='#60524a';c.font='29px system-ui';c.fillText('O quanto estou sentindo cada emoção agora?',W/2,158);let name=document.getElementById('patient').value.trim();c.textAlign='left';c.font='24px system-ui';c.fillText(`Nome: ${name||'__________________'}`,70,218);c.textAlign='right';c.fillText(`Data: ${date.value.split('-').reverse().join('/')}`,W-70,218);
+let cols=3,cw=340,ch=445,sx=60,sy=262,gap=30;
+emotions.forEach(([label,color,emoji],i)=>{let col=i%3,row=Math.floor(i/3),x=sx+col*(cw+gap),y=sy+row*(ch+gap);c.fillStyle='#fff';roundedRect(c,x,y,cw,ch,22);c.fill();c.strokeStyle='#e8ded8';c.lineWidth=2;c.stroke();c.textAlign='center';c.fillStyle='#41352e';c.font='bold 29px system-ui';c.fillText(label,x+cw/2,y+49);c.font='40px system-ui';c.fillText(emoji,x+cw/2,y+100);let cx=x+cw/2,top=y+130,bottom=y+352,left=cx-72,right=cx+72;let level=levels[i];c.save();c.beginPath();c.moveTo(left,top);c.lineTo(right,top);c.lineTo(right-14,bottom);c.quadraticCurveTo(right-15,bottom+8,right-27,bottom+8);c.lineTo(left+27,bottom+8);c.quadraticCurveTo(left+15,bottom+8,left+14,bottom);c.closePath();c.clip();c.fillStyle=color;c.globalAlpha=.76;c.fillRect(left,bottom+8-(bottom+8-top)*level/10,144,(bottom+8-top)*level/10);c.restore();c.strokeStyle='#493d36';c.lineWidth=6;c.beginPath();c.moveTo(left,top);c.lineTo(left+14,bottom);c.quadraticCurveTo(left+15,bottom+8,left+27,bottom+8);c.lineTo(right-27,bottom+8);c.quadraticCurveTo(right-15,bottom+8,right-14,bottom);c.lineTo(right,top);c.stroke();c.beginPath();c.ellipse(cx,top,72,16,0,0,Math.PI*2);c.stroke();c.fillStyle='#4c3c34';c.font='bold 30px system-ui';c.fillText(`${level}/10`,cx,y+405)});
+c.fillStyle='#85756c';c.font='20px system-ui';c.textAlign='center';c.fillText('Atividade de identificação emocional',W/2,1661);let dataUrl=canvas.toDataURL('image/png');document.getElementById('resultImage').src=dataUrl;document.getElementById('result').hidden=false;document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+window.coposImageDataUrl=dataUrl;
+window.coposPngBlob=dataUrlToBlob(dataUrl);
+document.getElementById('saveStatus').hidden=true;
+document.getElementById('shareHelp').hidden=true;
+});
+function dataUrlToBlob(dataUrl){
+ const [meta,data]=dataUrl.split(',');
+ const mime=(meta.match(/data:([^;]+)/)||[])[1]||'image/png';
+ const binary=atob(data);const bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new Blob([bytes],{type:mime});
+}
+function imageFile(){
+ if(!window.coposPngBlob)return null;
+ return new File([window.coposPngBlob],'copos-das-emocoes.png',{type:'image/png'});
+}
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function statusMessage(txt){const el=document.getElementById('saveStatus');el.textContent=txt;el.hidden=false;}
+function showHelp(){document.getElementById('shareHelp').hidden=false;}
+function downloadImage(){
+ const blob=window.coposPngBlob;
+ if(!blob){statusMessage('Primeiro toque em “Ver resultado e salvar”.');return;}
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='copos-das-emocoes.png';a.type='image/png';a.style.display='none';
+ document.body.appendChild(a);
+ try{
+   a.click();
+   statusMessage(ios?'Download solicitado. No iPhone, procure em Arquivos → Downloads. Para salvar nas Fotos, use o botão “Salvar nas Fotos (iPhone)” ou toque e segure a imagem abaixo.':'Download solicitado. Procure copos-das-emocoes.png em Downloads ou no aplicativo de arquivos do telefone.');
+ }catch(e){statusMessage('O navegador não permitiu iniciar o download. Use a imagem abaixo para salvar ou compartilhar.');}
+ a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ showHelp();
+}
+document.getElementById('downloadResult').addEventListener('click',downloadImage);
+document.getElementById('closeResult').addEventListener('click',()=>{document.getElementById('result').hidden=true;});
+async function nativeShare(forPhotos){
+ const file=imageFile();
+ if(!file){statusMessage('Primeiro toque em “Ver resultado e salvar”.');return;}
+ if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})){
+   try{
+     // A API é invocada diretamente no gesto de toque; isso é importante no Safari.
+     await navigator.share({files:[file],title:'Copos das Emoções'});
+     statusMessage(forPhotos?'O menu de compartilhamento foi aberto. Selecione “Salvar Imagem” quando essa opção aparecer; também é possível escolher Arquivos.':'Compartilhamento solicitado pelo celular.');
+     return;
+   }catch(e){if(e.name==='AbortError')return;}
+ }
+ if(forPhotos){
+   statusMessage('Para guardar nas Fotos do iPhone: toque e segure a imagem abaixo e selecione “Salvar Imagem” ou “Adicionar às Fotos”. Se não aparecer, use “Salvar no celular” para baixar em Arquivos.');
+ }else{
+   statusMessage('O compartilhamento direto não está disponível neste navegador. Salve a imagem no celular e compartilhe pelo aplicativo Fotos ou Galeria.');
+ }
+ showHelp();
+}
+document.getElementById('savePhotos').addEventListener('click',()=>nativeShare(true));
+document.getElementById('tryShare').addEventListener('click',()=>nativeShare(false));
+document.getElementById('openImage').addEventListener('click',()=>{
+ if(!window.coposPngBlob){statusMessage('Primeiro toque em “Ver resultado e salvar”.');return;}
+ const url=URL.createObjectURL(window.coposPngBlob);
+ const tab=window.open(url,'_blank');
+ if(!tab){statusMessage('O navegador impediu abrir outra aba. Mantenha o dedo sobre a imagem abaixo para salvá-la.');showHelp();}
+ else statusMessage('Imagem aberta em uma nova aba. Toque e segure para salvar nas Fotos ou use as opções do navegador.');
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+});
+</script></body></html>

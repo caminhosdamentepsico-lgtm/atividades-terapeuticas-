@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#65493D">
+<meta name="description" content="Roda da Vida Teen interativa. Avalie 12 áreas da vida, reflita sobre prioridades e salve seu resultado em imagem no celular.">
+<title>Roda da Vida Teen | Atividade interativa</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#3c2d29;background:#f8f4f1;--ink:#3c2d29;--accent:#68483a;--line:#e4d8d1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6e97dc;outline-offset:3px}
+.wrap{max-width:920px;margin:auto;padding:20px 14px 44px}.hero{text-align:center;padding:26px 18px 22px;background:linear-gradient(125deg,#efe5de,#faf7f4);border-radius:24px;border:1px solid #eee2da}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:#946f61}.hero h1{font-size:clamp(30px,5.5vw,48px);letter-spacing:-.055em;line-height:1.08;margin:8px 0;color:#51392f}.hero p{max-width:600px;line-height:1.55;margin:10px auto;color:#645650}.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px auto 0;max-width:600px}.field{display:flex;flex-direction:column;gap:5px;text-align:left;font-size:13px;font-weight:700}.field input{background:white;padding:12px 13px;border:1px solid #d9cac1;border-radius:11px;min-width:0;font-size:16px}.steps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}.step{padding:7px 12px;border-radius:30px;background:#fff;border:1px solid #e8dbd3;font-size:12px;color:#6d5850;font-weight:750}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:17px;box-shadow:0 6px 20px rgba(55,32,23,.035)}.panel h2{margin:0 0 7px;font-size:24px;letter-spacing:-.025em;color:#52392e}.desc{font-size:14px;line-height:1.55;color:#78655c;margin:3px 0 12px}
+.wheel-area{display:flex;justify-content:center;align-items:center;min-width:0}.wheel{width:min(100%,560px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none;display:block}.wheel .hit{cursor:crosshair}.center-label,.wheel-label,.wheel-num,.wheel-guide{pointer-events:none}.wheel-label{font-size:11px;font-weight:700;fill:#4d3a34}.wheel-num{font-size:12px;font-weight:800;fill:white}.wheel-guide{stroke:#cdbfb7;stroke-width:1}.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 7px}.legend span{font-size:12px;display:flex;align-items:center;gap:6px;background:#faf8f6;padding:7px 9px;border-radius:25px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%}.note{margin:8px 0 0;color:#725c51;font-size:12px;text-align:center}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.area{--c:#4b7ac4;min-width:0;background:#fff;border:1px solid #e7ded8;border-radius:15px;padding:12px;position:relative;box-shadow:0 2px 8px rgba(60,30,10,.035)}.area-head{display:flex;gap:9px;align-items:start;min-height:42px}.num{background:var(--c);color:white;display:grid;place-items:center;border-radius:9px;width:30px;height:30px;font-weight:800;flex-shrink:0}.area-name{font-size:14px;font-weight:750;line-height:1.3;flex:1;padding-top:3px}.score{font-size:15px;font-weight:850;color:var(--accent);white-space:nowrap}.area .range{display:block;margin:11px 0 4px;width:100%;height:25px;accent-color:var(--c);cursor:pointer;touch-action:pan-y}.scale{display:flex;justify-content:space-between;color:#8d7c75;font-size:10px}.group-heading{grid-column:1/-1;margin:11px 0 -2px;display:flex;gap:8px;align-items:center;font-size:15px;color:#48372f}.group-heading:before{content:"";display:inline-block;width:8px;height:20px;border-radius:5px;background:var(--g)}
+.priority-head{display:flex;align-items:start;justify-content:space-between;gap:10px;flex-wrap:wrap}.summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 15px}.summary-chip{font-size:12px;font-weight:750;border-radius:20px;background:#f6eee9;color:#654d40;padding:8px 10px}.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.goal{border:1px solid #e8ded8;border-radius:15px;background:#fcfaf8;padding:14px}.goal-title{font-size:14px;font-weight:800;margin:0 0 7px}.goal label{display:block;color:#725d53;font-size:12px;font-weight:800;margin:8px 0 5px}.goal textarea{width:100%;min-height:94px;max-width:100%;resize:vertical;border:1px solid #d9cac1;border-radius:10px;padding:11px;font-size:15px;line-height:1.4;background:white;color:#3c2d29}.goal-meta{color:#85746e;font-size:12px}.action-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.btn{border:0;border-radius:12px;min-height:47px;padding:12px 16px;font-size:14px;font-weight:800;background:#eee5df;color:#503c32}.btn.primary{background:#674638;color:white}.btn.warn{background:#fff4ef;color:#8a422d;border:1px solid #e8d4c7}.btn.full{width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}
+.result{border:2px solid #cdb6a7;scroll-margin-top:12px}.result[hidden],.status[hidden],.help[hidden]{display:none!important}.save-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.preview{width:100%;max-width:560px;display:block;margin:14px auto;border:1px solid #e9dfd9;border-radius:9px;height:auto;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;touch-action:auto}.status,.help{font-size:13px;line-height:1.55;padding:13px;border-radius:11px;border:1px solid #d8c8bc;background:#fbf5ef;margin:10px 0}.help p{margin:7px 0}.footer{text-align:center;font-size:12px;line-height:1.6;color:#8c7c73;margin:20px auto 0;max-width:700px}.screen-reader{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){.wrap{padding:9px 9px 26px}.hero{padding:18px 12px}.panel{padding:13px;margin-top:10px;border-radius:16px}.panel h2{font-size:21px}.wheel{width:min(100%,440px)}.areas{gap:8px}.area{padding:10px 8px}.area-name{font-size:13px}.score{font-size:13px}.goal-grid{grid-template-columns:1fr}.action-row .btn{flex:1}.save-grid{grid-template-columns:1fr}.meta{gap:6px}.field input{padding:10px 8px}.field{font-size:12px}}
+@media(max-width:330px){.areas{grid-template-columns:1fr}.hero h1{font-size:27px}.meta{grid-template-columns:1fr}.area-head{min-height:32px}}
+@media print{body{background:white}.btn,.steps,.save-grid,.help,.footer{display:none!important}.panel{break-inside:avoid;box-shadow:none}.area .range{display:none}.wrap{max-width:100%;padding:0}.result{border:none}}
+.link-status{margin:13px 0 0;font-size:13px;line-height:1.55;font-weight:650;border-left:4px solid #a98877;padding:10px 12px;background:#faf5f1;border-radius:6px;color:#674b3f}.link-status.success{border-color:#438b71;background:#f2faf7;color:#295d4c}.deploy-help{margin-top:11px;padding:9px 12px;border:1px solid #e4d5ca;border-radius:11px;font-size:13px;line-height:1.6;color:#6d564b}.deploy-help summary{font-weight:800;cursor:pointer}.deploy-help p{margin:10px 0 3px}.share-site .action-row{margin-top:10px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+ <div class="eyebrow">Atividade interativa • adolescentes</div>
+ <h1>Roda da Vida Teen</h1>
+ <p>Como estão as diferentes partes da sua vida <strong>hoje</strong>? Dê uma nota de <strong>0 a 10</strong> para cada área. Não existe resposta certa ou errada.</p>
+ <div class="meta"><label class="field">Primeiro nome ou apelido (opcional)<input id="patient" maxlength="50" autocomplete="off" placeholder="Como você quer ser chamado(a)?"></label><label class="field">Data<input id="day" type="date"></label></div>
+</header>
+<section class="panel share-site" aria-labelledby="shareSiteHeading">
+ <h2 id="shareSiteHeading">Enviar a atividade pelo WhatsApp</h2>
+ <p class="desc">Use esta opção para enviar a <strong>roda vazia e interativa</strong> ao paciente. O endereço só funciona depois que a atividade estiver publicada como site.</p>
+ <div class="action-row"><button class="btn primary" type="button" id="sendWhatsApp">📱 Enviar link pelo WhatsApp</button><button class="btn" type="button" id="copyLink">🔗 Copiar link da atividade</button></div>
+ <p class="link-status" id="linkStatus" aria-live="polite"></p>
+ <details class="deploy-help" id="deployHelp"><summary>Como ativar o link público?</summary><p>Extraia o ZIP do site em seu computador. No <strong>Netlify Drop</strong>, publique a pasta que contém o arquivo <strong>index.html</strong>. Abra o endereço HTTPS que o Netlify fornecer e use o botão <strong>Enviar link pelo WhatsApp</strong> dentro dessa página.</p><p>Se já publicou o site, atualize os arquivos no painel do projeto, em <strong>Deploys</strong>, para manter o mesmo endereço. O link do arquivo baixado do ChatGPT não é público.</p></details>
+</section>
+<div class="steps"><div class="step">1 · Marque a roda</div><div class="step">2 · Reflita</div><div class="step">3 · Salve ou compartilhe</div></div>
+<section class="panel" aria-labelledby="wheelHeading"><h2 id="wheelHeading">Sua roda de hoje</h2><p class="desc">Toque ou arraste o dedo nas fatias da roda para preenchê-las, ou use as barrinhas abaixo. O centro representa 0 e a borda representa 10.</p>
+ <div class="wheel-area"><svg class="wheel" id="wheel" viewBox="0 0 620 620" role="img" aria-label="Roda interativa com doze áreas; toque ou deslize para selecionar uma nota"></svg></div>
+ <div class="legend"><span><i class="dot" style="background:#4578ca"></i>Pessoal</span><span><i class="dot" style="background:#e2ac38"></i>Futuro e contribuição</span><span><i class="dot" style="background:#28a5a9"></i>Relacionamentos</span><span><i class="dot" style="background:#d97c9e"></i>Qualidade de vida</span></div>
+ <div class="note">Os nomes das áreas aparecem ao redor da roda e os números continuam correspondendo à lista abaixo.</div>
+</section>
+<section class="panel" aria-labelledby="areaHeading"><h2 id="areaHeading">Avalie as 12 áreas</h2><p class="desc">0 = nada satisfeito(a) • 10 = muito satisfeito(a). Você pode mudar as notas quantas vezes quiser.</p><div id="areas" class="areas"></div></section>
+<section class="panel" aria-labelledby="goalHeading"><div class="priority-head"><div><h2 id="goalHeading">Reflita e tome decisões</h2><p class="desc">Quais pequenos passos podem melhorar seu dia a dia? Abaixo aparecem as quatro áreas com menores notas. Você pode escrever ideias sem precisar se comprometer com todas elas.</p></div></div><div class="summary" id="summary" aria-live="polite"></div><div class="goal-grid" id="goals"></div></section>
+<div class="action-row"><button class="btn primary" type="button" id="prepare">📸 Preparar resultado para salvar</button><button class="btn" type="button" id="reset">↻ Limpar atividade</button></div>
+<section id="result" class="panel result" hidden aria-labelledby="resultHeading"><h2 id="resultHeading">Seu resultado está pronto</h2><p class="desc">A imagem reúne a roda, as notas e suas ideias. Você pode salvá-la no celular ou compartilhá-la diretamente, quando o navegador permitir.</p>
+ <div class="save-grid"><button class="btn primary" type="button" id="download">⬇️ Salvar imagem no celular (PNG)</button><button class="btn" type="button" id="savePhotos">📱 Salvar nas Fotos (iPhone)</button><button class="btn" type="button" id="share">📤 Compartilhar imagem preenchida</button><button class="btn" type="button" id="openImage">🖼️ Abrir só a imagem</button></div>
+ <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+ <p class="desc">Se o botão de salvar não funcionar, <strong>toque e segure a imagem abaixo</strong> para usar o menu de salvar do telefone.</p><img alt="Sua Roda da Vida Teen preenchida, pronta para salvar como imagem" id="preview" class="preview">
+ <div class="help" id="help" hidden><strong>Outras formas de salvar:</strong><p><strong>iPhone (Safari):</strong> o botão de download geralmente envia o PNG para <strong>Arquivos → Downloads</strong>. Para guardar em <strong>Fotos</strong>, toque em “Salvar nas Fotos” para tentar abrir o menu do iOS. Se não funcionar, toque e segure a imagem acima e escolha “Salvar em Fotos/Salvar Imagem”.</p><p><strong>Android (Chrome):</strong> toque em “Salvar imagem no celular” e procure a imagem em <strong>Downloads</strong>, <strong>Arquivos</strong> ou <strong>Galeria</strong>.</p><p>Se estiver abrindo a atividade dentro do WhatsApp, selecione <strong>Abrir no navegador</strong> e tente novamente. Também é possível fazer uma captura de tela.</p></div>
+ <button class="btn full" type="button" id="back">Voltar à atividade</button>
+</section>
+<footer class="footer">Atividade de reflexão e autoconhecimento • não é teste diagnóstico.<br>Psicóloga Vanuza Prudencio · CRP 06/132.411<br>O link da atividade não contém as respostas. As respostas preenchidas ficam neste aparelho, sem envio automático para servidores. Em aparelho compartilhado, limpe a atividade ao terminar.</footer>
+</main>
+<script>
+(()=>{'use strict';
+const groups=[{label:'Pessoal',color:'#4578ca',items:['Esporte e saúde','Escola','Emoções e felicidade']},{label:'Futuro, financeiro e contribuição',color:'#e2ac38',items:['Carreira','Financeiro / mesada','Contribuição social']},{label:'Relacionamentos',color:'#28a5a9',items:['Irmãos','Pai e mãe','Amigos']},{label:'Qualidade de vida',color:'#d97c9e',items:['Diversão e lazer','Contribuição em casa','Espiritualidade']}];
+const categories=groups.flatMap((g,j)=>g.items.map((name,k)=>({name,color:g.color,group:j,id:j*3+k})));
+const key='roda-teen-session-v1';
+let levels=Array(12).fill(0), notes=Array(12).fill(''), init=false;
+const $=id=>document.getElementById(id);
+function storageSave(){try{sessionStorage.setItem(key,JSON.stringify({levels,notes,patient:$('patient').value,day:$('day').value}))}catch{}}
+function storageLoad(){try{const v=JSON.parse(sessionStorage.getItem(key)||'null');if(!v)return;if(Array.isArray(v.levels)&&v.levels.length===12)levels=v.levels.map(n=>Math.max(0,Math.min(10,Number(n)||0)));if(Array.isArray(v.notes)&&v.notes.length===12)notes=v.notes.map(n=>String(n||'').slice(0,320));$('patient').value=String(v.patient||'').slice(0,50);if(/^\d{4}-\d{2}-\d{2}$/.test(v.day||''))$('day').value=v.day;}catch{}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function polar(cx,cy,r,d){const t=d*Math.PI/180;return {x:cx+r*Math.cos(t),y:cy+r*Math.sin(t)}}
+function wedge(cx,cy,ri,ro,a1,a2){let p1=polar(cx,cy,ro,a1),p2=polar(cx,cy,ro,a2),p3=polar(cx,cy,ri,a2),p4=polar(cx,cy,ri,a1);return `M ${p1.x.toFixed(3)} ${p1.y.toFixed(3)} A ${ro} ${ro} 0 0 1 ${p2.x.toFixed(3)} ${p2.y.toFixed(3)} L ${p3.x.toFixed(3)} ${p3.y.toFixed(3)} A ${ri} ${ri} 0 0 0 ${p4.x.toFixed(3)} ${p4.y.toFixed(3)} Z`}
+function drawWheel(){const cx=310,cy=310,baseR=214;let s=`<circle cx="${cx}" cy="${cy}" r="${baseR}" fill="#fff" stroke="#e6dad1" stroke-width="1"/>`;
+for(let i=0;i<12;i++){
+ const a1=-90+i*30+.55,a2=-90+(i+1)*30-.55,mid=-75+i*30;
+ for(let j=1;j<=10;j++){
+  const ri=36+(j-1)*16.7,ro=36+j*16.7;const active=j<=levels[i],fill=active?categories[i].color:'#faf8f7';
+  s+=`<path class="hit" data-i="${i}" d="${wedge(cx,cy,ri,ro,a1,a2)}" fill="${fill}" fill-opacity="${active?'.82':'1'}" stroke="#d3c7c0" stroke-width=".85"/>`
+ }
+ const numPos=polar(cx,cy,228,mid),lineStart=polar(cx,cy,246,mid),lineEnd=polar(cx,cy,256,mid),labelPos=polar(cx,cy,278,mid);
+ let anchor='middle';
+ if(labelPos.x<cx-40) anchor='end'; else if(labelPos.x>cx+40) anchor='start';
+ const label=categories[i].name;
+ s+=`<circle cx="${numPos.x.toFixed(2)}" cy="${numPos.y.toFixed(2)}" r="14.5" fill="${categories[i].color}"/>`;
+ s+=`<text class="wheel-num" x="${numPos.x.toFixed(2)}" y="${(numPos.y+4.6).toFixed(2)}" text-anchor="middle">${i+1}</text>`;
+ s+=`<line class="wheel-guide" x1="${lineStart.x.toFixed(2)}" y1="${lineStart.y.toFixed(2)}" x2="${lineEnd.x.toFixed(2)}" y2="${lineEnd.y.toFixed(2)}"/>`;
+ s+=`<text class="wheel-label" x="${labelPos.x.toFixed(2)}" y="${(labelPos.y+4).toFixed(2)}" text-anchor="${anchor}">${esc(label)}</text>`;
+}
+s+=`<circle cx="${cx}" cy="${cy}" r="35.5" fill="white" stroke="#d8c8bf" stroke-width="2" class="center-label"/><text x="${cx}" y="${cy-4}" fill="#674638" text-anchor="middle" font-weight="850" font-size="17" class="center-label">0–10</text><text x="${cx}" y="${cy+12}" fill="#9c8a82" text-anchor="middle" font-size="9.5" class="center-label">satisfação</text>`;$('wheel').innerHTML=s;}
+function makeAreas(){let h='';groups.forEach((group,gi)=>{h+=`<h3 class="group-heading" style="--g:${group.color}">${esc(group.label)}</h3>`;group.items.forEach((name,k)=>{let i=gi*3+k;h+=`<div class="area" style="--c:${group.color}"><div class="area-head"><span class="num">${i+1}</span><span class="area-name">${esc(name)}</span><strong class="score" id="score${i}">${levels[i]}/10</strong></div><label class="screen-reader" for="range${i}">Nota de ${esc(name)}</label><input type="range" class="range" min="0" max="10" step="1" value="${levels[i]}" id="range${i}" data-i="${i}" aria-label="Nota de ${esc(name)}: de zero a dez"><div class="scale"><span>0 • nada</span><span>10 • muito</span></div></div>`})});$('areas').innerHTML=h;
+$('areas').addEventListener('input',e=>{if(e.target.matches('.range'))setLevel(+e.target.dataset.i,+e.target.value)})}
+function fourLowest(){return categories.map((a,i)=>({i,name:a.name,v:levels[i]})).sort((a,b)=>a.v-b.v||a.i-b.i).slice(0,4)}
+function updateGoals(){let lowest=fourLowest();$('summary').innerHTML=lowest.map(v=>`<span class="summary-chip">${esc(v.name)} · ${v.v}/10</span>`).join('');const focus=document.activeElement;const focusId=focus&&focus.dataset&&focus.dataset.note;
+let h='';lowest.forEach((v,k)=>{h+=`<div class="goal"><div class="goal-title">${k+1}. ${esc(v.name)} <span class="goal-meta">(${v.v}/10)</span></div><label for="note${v.i}">Que pequeno passo posso dar nesta área?</label><textarea id="note${v.i}" maxlength="320" data-note="${v.i}" placeholder="Ex.: reservar um momento da semana para...">${esc(notes[v.i])}</textarea></div>`});$('goals').innerHTML=h;
+if(focusId!==undefined&&focusId!==null){const nf=$('note'+focusId);if(nf)nf.focus({preventScroll:true})}}
+function setLevel(i,v){if(!Number.isInteger(i)||i<0||i>11)return;v=Math.max(0,Math.min(10,Math.round(v)));if(levels[i]===v)return;levels[i]=v;$('score'+i).textContent=v+'/10';$('range'+i).value=v;drawWheel();updateGoals();storageSave();if(!$('result').hidden){$('result').hidden=true;showStatus('Você alterou as notas. Prepare uma nova imagem para salvar.')}
+}
+let painting=false;
+function handlePointer(evt){const svg=$('wheel'),p=svg.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;const m=svg.getScreenCTM();if(!m)return;let q=p.matrixTransform(m.inverse()),dx=q.x-310,dy=q.y-310,r=Math.hypot(dx,dy);if(r>208||r<32)return;let angle=(Math.atan2(dy,dx)*180/Math.PI+90+360)%360,i=Math.floor(angle/30);let v=Math.min(10,Math.max(0,Math.ceil((r-36)/16.7)));setLevel(i,v)}
+$('wheel').addEventListener('pointerdown',e=>{painting=true;try{$('wheel').setPointerCapture(e.pointerId)}catch{}handlePointer(e)});
+$('wheel').addEventListener('pointermove',e=>{if(painting)handlePointer(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('wheel').addEventListener(ev,()=>painting=false));
+$('goals').addEventListener('input',e=>{if(e.target.matches('textarea[data-note]')){notes[+e.target.dataset.note]=e.target.value;storageSave();if(!$('result').hidden)$('result').hidden=true}});
+['patient','day'].forEach(id=>$(id).addEventListener('input',()=>{storageSave();$('result').hidden=true}));
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+// Separar o link público do site da imagem preenchida: URLs file:, blob: e ChatGPT não são links públicos.
+function publicActivityUrl(){
+ try{
+  const url=new URL(window.location.href);
+  if(url.protocol!=='https:')return null;
+  const host=url.hostname.toLowerCase();
+  if(host==='localhost'||host==='127.0.0.1'||host==='[::1]'||/(^|\.)(chatgpt\.com|openai\.com|oaiusercontent\.com|sandbox\.com|netlify\.app\.chatgpt\.com)$/.test(host))return null;
+  if(host.endsWith('.local'))return null;
+  url.hash='';url.search='';return url.href;
+ }catch{return null}
+}
+function linkMessage(message,good){const t=$('linkStatus');t.textContent=message;t.classList.toggle('success',!!good)}
+function initLinkPanel(){
+ const publicUrl=publicActivityUrl();
+ if(publicUrl){linkMessage('Link público detectado. Envie pelo WhatsApp ou copie o endereço para o paciente.',true);$('deployHelp').open=false}
+ else{linkMessage('Esta cópia está aberta como arquivo ou em uma página sem link público. Para enviar um link funcional, publique o site em HTTPS e abra o endereço publicado.');$('deployHelp').open=true}
+}
+$('sendWhatsApp').addEventListener('click',()=>{
+ const link=publicActivityUrl();
+ if(!link){linkMessage('Não foi possível enviar: este arquivo ainda não tem um endereço público. Publique a pasta do site no Netlify e abra o link HTTPS criado.');$('deployHelp').open=true;return}
+ const message='Olá! Acesse a Roda da Vida Teen interativa para nossa sessão: '+link+'\nAbra no Safari (iPhone) ou Chrome (Android).';
+ window.location.assign('https://wa.me/?text='+encodeURIComponent(message));
+});
+$('copyLink').addEventListener('click',async()=>{
+ const link=publicActivityUrl();
+ if(!link){linkMessage('Não há link público para copiar. Use o endereço HTTPS gerado quando publicar o site.');$('deployHelp').open=true;return}
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error('Sem acesso à área de transferência');await navigator.clipboard.writeText(link);linkMessage('Link copiado. Cole-o na conversa do WhatsApp.',true)}
+ catch{
+  const field=document.createElement('textarea');field.value=link;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.focus();field.select();
+  let copied=false;try{copied=document.execCommand('copy')}catch{}field.remove();
+  if(copied)linkMessage('Link copiado. Cole-o na conversa do WhatsApp.',true);
+  else{linkMessage('Não foi possível copiar automaticamente. Selecione o endereço no navegador e use Copiar.');window.prompt('Copie o link da atividade:',link)}
+ }
+});
+
+let readyBlob=null,readyUrl=null,readyData=null;
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function wrap(ctx,text,x,y,maxWidth,lineHeight,maxLines=100){let rows=[],cur='';for(let word of String(text).split(/\s+/)){if(!word)continue;let trial=cur?cur+' '+word:word;if(ctx.measureText(trial).width>maxWidth&&cur){rows.push(cur);cur=word}else cur=trial;}if(cur)rows.push(cur);if(!rows.length)rows=['—'];rows=rows.slice(0,maxLines);rows.forEach((s,k)=>ctx.fillText(s,x,y+k*lineHeight));return rows.length*lineHeight}
+function cPolar(cx,cy,r,d){let a=d*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+function paintSegment(ctx,cx,cy,inner,outer,a1,a2,fill){ctx.beginPath();let [x,y]=cPolar(cx,cy,outer,a1);ctx.moveTo(x,y);ctx.arc(cx,cy,outer,a1*Math.PI/180,a2*Math.PI/180,false);[x,y]=cPolar(cx,cy,inner,a2);ctx.lineTo(x,y);ctx.arc(cx,cy,inner,a2*Math.PI/180,a1*Math.PI/180,true);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#cfc5bf';ctx.lineWidth=1.2;ctx.stroke()}
+function makeCanvas(){let canvas=document.createElement('canvas');canvas.width=1240;canvas.height=2260;let c=canvas.getContext('2d');c.fillStyle='#fffdfb';c.fillRect(0,0,1240,2260);
+ c.fillStyle='#65493d';c.font='bold 60px system-ui, sans-serif';c.fillText('RODA DA VIDA TEEN',80,109);c.fillStyle='#766359';c.font='27px system-ui, sans-serif';c.fillText('Um retrato do meu momento',82,153);
+ const nm=$('patient').value.trim();let dat=$('day').value;if(!dat){const d=new Date();dat=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`}else {let m=dat.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)dat=`${m[3]}/${m[2]}/${m[1]}`};
+ c.fillStyle='#7c695f';c.font='24px system-ui, sans-serif';c.fillText(`Data: ${dat}`,82,200);if(nm){c.fillText('Nome: '+nm.substring(0,50),420,200)}
+ roundRect(c,65,232,1110,770,36);c.fillStyle='#f8f4f1';c.fill();
+ let cx=620,cy=603,rin=48,dr=28,outer=rin+dr*10;
+ for(let i=0;i<12;i++){for(let j=1;j<=10;j++){paintSegment(c,cx,cy,rin+(j-1)*dr,rin+j*dr,-90+i*30+.5,-90+(i+1)*30-.5,j<=levels[i]?categories[i].color:'#fffdfa')}
+ let [x,y]=cPolar(cx,cy,365,-75+i*30);c.beginPath();c.arc(x,y,23,0,2*Math.PI);c.fillStyle=categories[i].color;c.fill();c.textAlign='center';c.textBaseline='middle';c.font='bold 19px system-ui, sans-serif';c.fillStyle='white';c.fillText(String(i+1),x,y+1);}
+ c.beginPath();c.arc(cx,cy,rin-1,0,2*Math.PI);c.fillStyle='white';c.fill();c.strokeStyle='#ddcdc3';c.stroke();c.textAlign='center';c.textBaseline='middle';c.fillStyle='#65493d';c.font='bold 26px system-ui, sans-serif';c.fillText('0–10',cx,cy);c.textAlign='left';c.textBaseline='alphabetic';
+ c.font='bold 34px system-ui, sans-serif';c.fillStyle='#65493d';c.fillText('MINHAS NOTAS',80,1074);
+ const colW=530,cellH=72;for(let i=0;i<12;i++){let col=i<6?0:1,row=i%6,x=80+col*558,y=1120+row*cellH;roundRect(c,x,y,colW,59,12);c.fillStyle=i%2?'#fbf8f6':'#f6f0ec';c.fill();roundRect(c,x+11,y+11,35,35,9);c.fillStyle=categories[i].color;c.fill();c.fillStyle='white';c.textAlign='center';c.textBaseline='middle';c.font='bold 19px system-ui, sans-serif';c.fillText(String(i+1),x+29,y+29);c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#4e3d33';c.font='22px system-ui, sans-serif';let label=categories[i].name;if(c.measureText(label).width>390)c.font='19px system-ui, sans-serif';c.fillText(label,x+60,y+37);c.font='bold 22px system-ui, sans-serif';c.textAlign='right';c.fillText(levels[i]+'/10',x+colW-14,y+37);c.textAlign='left';}
+ c.fillStyle='#65493d';c.font='bold 33px system-ui, sans-serif';c.fillText('REFLITA E TOME DECISÕES',80,1614);c.font='20px system-ui, sans-serif';c.fillStyle='#77635b';c.fillText('Pequenos passos para cuidar das áreas que precisam de atenção:',80,1650);
+ let low=fourLowest();for(let k=0;k<4;k++){let v=low[k],x=80+(k%2)*558,y=1684+Math.floor(k/2)*226;roundRect(c,x,y,530,205,16);c.fillStyle='#f6f1ed';c.fill();roundRect(c,x+15,y+15,8,30,4);c.fillStyle=categories[v.i].color;c.fill();c.fillStyle='#4e382e';c.font='bold 24px system-ui, sans-serif';c.fillText(`${v.name}  (${v.v}/10)`,x+33,y+39);c.font='21px system-ui, sans-serif';c.fillStyle='#635249';wrap(c,notes[v.i]||'Ainda não defini um pequeno passo.',x+20,y+86,475,29,4)}
+ c.fillStyle='#947e73';c.font='18px system-ui, sans-serif';c.fillText('Não existe roda perfeita. Essas notas podem mudar com o tempo.',80,2183);c.textAlign='right';c.fillText('Psicóloga Vanuza Prudencio · CRP 06/132.411',1160,2220);c.textAlign='left';return canvas}
+function showStatus(s){$('status').textContent=s;$('status').hidden=false;$('help').hidden=false}
+async function prepare(){try{const cv=makeCanvas();readyData=cv.toDataURL('image/png');readyBlob=await new Promise(resolve=>cv.toBlob(resolve,'image/png'));if(!readyBlob)throw Error('Não foi possível gerar a imagem.');if(readyUrl)URL.revokeObjectURL(readyUrl);readyUrl=URL.createObjectURL(readyBlob);$('preview').src=readyData;$('result').hidden=false;$('status').hidden=true;$('help').hidden=true;$('result').scrollIntoView({behavior:'smooth',block:'start'});}catch(err){alert('Não foi possível preparar a imagem neste navegador. Tente abrir no Safari ou Chrome.')}}
+$('prepare').addEventListener('click',prepare);
+function ensure(){if(!readyBlob){showStatus('Toque em “Preparar resultado para salvar” primeiro.');return false}return true}
+$('download').addEventListener('click',()=>{if(!ensure())return;const a=document.createElement('a');a.href=readyUrl;a.download='Roda_da_Vida_Teen.png';document.body.appendChild(a);a.click();a.remove();showStatus(isIOS?'O download foi solicitado. No iPhone, procure em Arquivos → Downloads. Para salvar em Fotos, use o botão específico ou toque e segure a imagem abaixo.':'O download foi solicitado. Procure Roda_da_Vida_Teen.png em Downloads, Arquivos ou Galeria.');});
+function asFile(){return new File([readyBlob],'Roda_da_Vida_Teen.png',{type:'image/png'})}
+async function nativeShare(forPhotos){if(!ensure())return;try{const file=asFile();if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'Roda da Vida Teen'});showStatus(forPhotos?'O menu do aparelho foi aberto. Caso não tenha escolhido salvar em Fotos, toque e segure a imagem abaixo.':'O menu de compartilhamento foi aberto. Se não conseguir enviar, você pode salvar a imagem e enviá-la pelo WhatsApp.');return}showStatus('O navegador não disponibilizou o compartilhamento direto. Toque e segure a imagem abaixo para salvar, ou faça o download e compartilhe pelo aplicativo Fotos/Galeria.')}catch(err){if(err.name==='AbortError')return;showStatus('O compartilhamento não foi concluído pelo navegador. Salve a imagem primeiro e compartilhe pelo aplicativo Fotos/Galeria.')}}
+$('savePhotos').addEventListener('click',()=>nativeShare(true));$('share').addEventListener('click',()=>nativeShare(false));
+$('openImage').addEventListener('click',()=>{if(!ensure())return;const win=window.open(readyUrl,'_blank','noopener');if(!win)showStatus('Seu navegador bloqueou a nova aba. Toque e segure a imagem abaixo para salvar.');});
+$('back').addEventListener('click',()=>$('result').hidden=true);
+$('reset').addEventListener('click',()=>{if(!confirm('Limpar todas as notas e respostas desta atividade?'))return;levels.fill(0);notes.fill('');$('patient').value='';$('day').value=new Date().toLocaleDateString('en-CA');try{sessionStorage.removeItem(key)}catch{};for(let i=0;i<12;i++){$('range'+i).value=0;$('score'+i).textContent='0/10'}drawWheel();updateGoals();$('result').hidden=true;readyBlob=null;readyData=null;if(readyUrl)URL.revokeObjectURL(readyUrl);readyUrl=null;window.scrollTo({top:0,behavior:'smooth'})});
+storageLoad();if(!$('day').value){const d=new Date(),local=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);$('day').value=local}makeAreas();drawWheel();updateGoals();initLinkPanel();init=true;
+})();
+</script>
+</body>
+</html>
